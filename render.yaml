@@ -1,0 +1,37 @@
+services:
+  - type: web
+    name: whatsapp-reminder-ai
+    runtime: docker
+    plan: starter
+    healthCheckPath: /health
+    envVars:
+      - key: DATABASE_URL
+        fromDatabase:
+          name: whatsapp-reminder-db
+          property: connectionString
+      - key: WHATSAPP_TOKEN
+        sync: false
+      - key: PHONE_NUMBER_ID
+        sync: false
+      - key: WHATSAPP_APP_SECRET
+        sync: false
+      - key: WEBHOOK_VERIFY_TOKEN
+        sync: false
+      - key: GEMINI_API_KEY
+        sync: false
+      - key: GEMINI_MODEL
+        value: gemini-3.5-flash-lite
+      - key: GRAPH_API_VERSION
+        value: v27.0
+      - key: WHATSAPP_TEMPLATE_NAME
+        value: reminder_alert
+      - key: WHATSAPP_TEMPLATE_LANG
+        value: en_US
+      - key: DEFAULT_TIMEZONE
+        value: Asia/Kolkata
+      - key: SCHEDULER_INTERVAL_SECONDS
+        value: "20"
+
+databases:
+  - name: whatsapp-reminder-db
+    plan: free
